@@ -1,0 +1,22 @@
+fastapi==0.115.0
+uvicorn==0.31.0
+pymupdf==1.24.11
+psycopg2-binary==2.9.9
+python-dotenv==1.0.1
+pydantic==2.9.2
+
+# ── Added: these were imported by the code but missing from this file ──
+# skill_extractor.py imports spacy. Without it installed, get_spacy_nlp()
+# silently set _nlp = False and the entire NLP pass never ran — while the
+# SRS (REQ-4.4) and the proposal both claim spaCy POS validation.
+# The language model is NOT a pip package; install it separately:
+#     python -m spacy download en_core_web_md
+spacy==3.7.5
+
+# Needed for the 30% TF-IDF cosine-similarity half of the hybrid match score
+# (REQ-6.2, BR-8). Install it now so Module 5 is not blocked on it.
+scikit-learn==1.5.2
+numpy==1.26.4
+
+# Module 6: llm_gateway.py calls the OpenRouter HTTP API (REQ-7.3).
+requests==2.32.3

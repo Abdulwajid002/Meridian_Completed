@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meridian — your career workspace</title>
+    <meta
+      name="description"
+      content="Meridian keeps one copy of your experience and does the repetitive part of a job search around it: finding roles that fit, drafting the letter, and tracking who replied."
+    />
+    <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
+
+    <!-- The mark, drawn in the accent rather than the old indigo. -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2335a47f'/><text x='16' y='23' font-family='Georgia,serif' font-size='21' fill='%23061a14' text-anchor='middle'>M</text></svg>"
+    />
+
+    <!--
+      Set the theme BEFORE the first paint.
+
+      React cannot do this: by the time ThemeProvider's effect runs, the
+      browser has already painted one frame of the default theme, and a user
+      who chose light sees a flash of near-black on every page load. Three
+      lines of blocking script are the honest fix; the font files are
+      self-hosted through npm, so nothing else blocks here.
+    -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('meridian_theme');
+          if (!t) {
+            t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          }
+          document.documentElement.classList.remove('dark', 'light');
+          document.documentElement.classList.add(t);
+        } catch (e) {
+          /* private mode with storage disabled: the default class stands */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

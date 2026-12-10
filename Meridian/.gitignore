@@ -1,0 +1,32 @@
+# ── Secrets ────────────────────────────────────────────────
+# SRS 5.3: "API keys and secrets shall be stored in environment
+# variables, and .env files shall not be committed to source control."
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ── Dependencies ───────────────────────────────────────────
+node_modules/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# ── Build output ───────────────────────────────────────────
+dist/
+build/
+*.tsbuildinfo
+
+# ── User-uploaded files (contain personal data) ────────────
+Backend/uploads/*
+!Backend/uploads/.gitkeep
+
+# ── Logs & local state ─────────────────────────────────────
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

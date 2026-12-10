@@ -1,0 +1,62 @@
+2026/12/11-02:17:47.530 5330 Reusing MANIFEST D:\Meridian\meridian_FINAL_m0-6\meridian_fixed\Backend\.wwebjs_auth\session\Default\IndexedDB\https_web.whatsapp.com_0.indexeddb.leveldb/MANIFEST-000001
+2026/12/11-02:17:47.531 5330 Recovering log #18
+2026/12/11-02:17:47.628 5330 Reusing old log D:\Meridian\meridian_FINAL_m0-6\meridian_fixed\Backend\.wwebjs_auth\session\Default\IndexedDB\https_web.whatsapp.com_0.indexeddb.leveldb/000018.log 
+2026/12/11-02:17:47.628 5330 Delete type=2 #17
+2026/12/11-02:17:48.983 50d4 Manual compaction at level-0 from '\x00\x11\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x12\x00\x00\x00' @ 0 : 0; will stop at (end)
+2026/12/11-02:17:48.994 50d4 Manual compaction at level-0 from '\x00\x12\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x13\x00\x00\x00' @ 0 : 0; will stop at (end)
+2026/12/11-02:17:48.995 50d4 Level-0 table #23: started
+2026/12/11-02:17:49.056 50d4 Level-0 table #23: 668449 bytes OK
+2026/12/11-02:17:49.057 50d4 Delete type=0 #18
+2026/12/11-02:17:49.058 db0 Manual compaction at level-0 from '\x00\x13\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x14\x00\x00\x00' @ 0 : 0; will stop at (end)
+2026/12/11-02:17:49.060 db0 Level-0 table #25: started
+2026/12/11-02:17:49.062 db0 Level-0 table #25: 864 bytes OK
+2026/12/11-02:17:49.065 db0 Delete type=0 #22
+2026/12/11-02:17:49.066 db0 Manual compaction at level-0 from '\x00\x14\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x15\x00\x00\x00' @ 0 : 0; will stop at '\x00\x14\x03\x02\x03\x00\x00\x00\x00\x00\x00\xf0?' @ 41987 : 0
+2026/12/11-02:17:49.066 db0 Compacting 1@0 + 1@1 files
+2026/12/11-02:17:49.141 db0 Generated table #26@0: 12234 keys, 307318 bytes
+2026/12/11-02:17:49.141 db0 Compacted 1@0 + 1@1 files => 307318 bytes
+2026/12/11-02:17:49.141 db0 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/12/11-02:17:49.142 db0 Delete type=2 #25
+2026/12/11-02:17:49.143 db0 Manual compaction at level-0 from '\x00\x14\x03\x02\x03\x00\x00\x00\x00\x00\x00\xf0?' @ 41987 : 0 .. '\x00\x15\x00\x00\x00' @ 0 : 0; will stop at (end)
+2026/12/11-02:17:49.144 db0 Level-0 table #28: started
+2026/12/11-02:17:49.147 db0 Level-0 table #28: 5017 bytes OK
+2026/12/11-02:17:49.149 db0 Delete type=2 #23
+2026/12/11-02:17:49.149 db0 Delete type=0 #24
+2026/12/11-02:17:49.150 db0 Manual compaction at level-0 from '\x00\x15\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x16\x00\x00\x00' @ 0 : 0; will stop at '\x00\x16\x00\x00\xc8\x11\x00w\x00o\x00r\x00k\x00e\x00r\x00_\x00w\x00a\x00m\x00_\x00e\x00v\x00e\x00n\x00t\x00s' @ 42312 : 1
+2026/12/11-02:17:49.150 db0 Compacting 1@0 + 1@1 files
+2026/12/11-02:17:49.185 db0 Generated table #29@0: 12521 keys, 310991 bytes
+2026/12/11-02:17:49.185 db0 Compacted 1@0 + 1@1 files => 310991 bytes
+2026/12/11-02:17:49.186 db0 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/12/11-02:17:49.186 db0 Delete type=2 #28
+2026/12/11-02:17:49.187 db0 Manual compaction at level-0 from '\x00\x16\x00\x00\xc8\x11\x00w\x00o\x00r\x00k\x00e\x00r\x00_\x00w\x00a\x00m\x00_\x00e\x00v\x00e\x00n\x00t\x00s' @ 42312 : 1 .. '\x00\x16\x00\x00\x00' @ 0 : 0; will stop at (end)
+2026/12/11-02:17:49.207 db0 Level-0 table #31: started
+2026/12/11-02:17:49.215 db0 Level-0 table #31: 140016 bytes OK
+2026/12/11-02:17:49.217 db0 Delete type=2 #26
+2026/12/11-02:17:49.217 db0 Delete type=0 #27
+2026/12/11-02:17:49.219 50d4 Manual compaction at level-0 from '\x00\x10\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x11\x00\x00\x00' @ 0 : 0; will stop at '\x00\x10\x0a\x02\x03\x00\x00\x00\x00\x00\x00\x14@' @ 46644 : 0
+2026/12/11-02:17:49.219 50d4 Compacting 1@0 + 1@1 files
+2026/12/11-02:17:49.260 50d4 Generated table #32@0: 8504 keys, 73777 bytes
+2026/12/11-02:17:49.260 50d4 Compacted 1@0 + 1@1 files => 73777 bytes
+2026/12/11-02:17:49.261 50d4 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/12/11-02:17:49.262 50d4 Delete type=2 #31
+2026/12/11-02:17:49.264 db0 Manual compaction at level-0 from '\x00\x10\x0a\x02\x03\x00\x00\x00\x00\x00\x00\x14@' @ 46644 : 0 .. '\x00\x11\x00\x00\x00' @ 0 : 0; will stop at (end)
+2026/12/11-02:17:49.265 db0 Manual compaction at level-1 from '\x00\x10\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x11\x00\x00\x00' @ 0 : 0; will stop at '\x00\x16\x00\x00\xc8\x11\x00w\x00o\x00r\x00k\x00e\x00r\x00_\x00w\x00a\x00m\x00_\x00e\x00v\x00e\x00n\x00t\x00s' @ 42312 : 1
+2026/12/11-02:17:49.265 db0 Compacting 1@1 + 1@2 files
+2026/12/11-02:17:49.271 db0 Generated table #33@1: 347 keys, 4991 bytes
+2026/12/11-02:17:49.271 db0 Compacted 1@1 + 1@2 files => 4991 bytes
+2026/12/11-02:17:49.293 db0 compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/12/11-02:17:49.294 db0 Delete type=2 #32
+2026/12/11-02:17:49.321 db0 Manual compaction at level-1 from '\x00\x16\x00\x00\xc8\x11\x00w\x00o\x00r\x00k\x00e\x00r\x00_\x00w\x00a\x00m\x00_\x00e\x00v\x00e\x00n\x00t\x00s' @ 42312 : 1 .. '\x00\x11\x00\x00\x00' @ 0 : 0; will stop at (end)
+2026/12/11-02:17:49.363 db0 Level-0 table #35: started
+2026/12/11-02:17:49.369 db0 Level-0 table #35: 431 bytes OK
+2026/12/11-02:17:49.371 db0 Delete type=2 #20
+2026/12/11-02:17:49.371 db0 Delete type=2 #29
+2026/12/11-02:17:49.371 db0 Delete type=0 #30
+2026/12/11-02:17:49.373 db0 Manual compaction at level-0 from '\x00\x0f\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x10\x00\x00\x00' @ 0 : 0; will stop at (end)
+2026/12/11-02:17:49.373 db0 Manual compaction at level-1 from '\x00\x0f\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x10\x00\x00\x00' @ 0 : 0; will stop at '\x00\x0f\x00\x00\xc8\x1a\x00u\x00n\x00r\x00e\x00s\x00p\x00o\x00n\x00s\x00i\x00v\x00e\x00n\x00e\x00s\x00s\x00-\x00e\x00v\x00e\x00n\x00t\x00s\x00-\x00v\x002' @ 46660 : 0
+2026/12/11-02:17:49.373 db0 Compacting 1@1 + 1@2 files
+2026/12/11-02:17:49.378 db0 Generated table #36@1: 331 keys, 4671 bytes
+2026/12/11-02:17:49.378 db0 Compacted 1@1 + 1@2 files => 4671 bytes
+2026/12/11-02:17:49.381 db0 compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/12/11-02:17:49.381 db0 Delete type=2 #35
+2026/12/11-02:17:49.382 db0 Manual compaction at level-1 from '\x00\x0f\x00\x00\xc8\x1a\x00u\x00n\x00r\x00e\x00s\x00p\x00o\x00n\x00s\x00i\x00v\x00e\x00n\x00e\x00s\x00s\x00-\x00e\x00v\x00e\x00n\x00t\x00s\x00-\x00v\x002' @ 46660 : 0 .. '\x00\x10\x00\x00\x00' @ 0 : 0; will stop at (end)

@@ -1,0 +1,690 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   MERIDIAN DESIGN SYSTEM — "Ink, Bone & Evergreen"
+   ═══════════════════════════════════════════════════════════════════════
+
+   WHY THIS DIRECTION
+
+   Meridian is a career tool. The person using it is usually anxious, short of
+   time, and about to put their name in front of a stranger. A product for
+   that moment should read as composed and serious, not as a technology demo.
+
+   So the surface treatment here is editorial rather than "SaaS dashboard":
+   a serif for display type, generous measure, hairline rules, flat surfaces.
+   The previous palette — indigo to violet to cyan, on glass, with blur and
+   glow — is the single most common look in the category, and a candidate's
+   livelihood deserves better than a template.
+
+   WHAT CHANGED, AND WHY IT RE-SKINS EVERY PAGE AT ONCE
+
+   The old variable names are all still defined below, remapped onto the new
+   palette. Any page still written with `var(--bg-card)` or `.glass-panel`
+   therefore picks up the new design without its JSX being touched, and the
+   rewritten pages use the Tailwind tokens. One system, two ways in.
+
+   TYPEFACES
+
+   Instrument Serif  — display. Editorial, high contrast, a real voice.
+   Inter             — interface. The workhorse; nothing to prove.
+   JetBrains Mono    — figures only. Match scores, counts, money, dates.
+
+   All three are self-hosted through npm rather than fetched from Google.
+   A third-party request on first paint is a render-blocking dependency on
+   someone else's uptime, and fonts are not something to leave to chance.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@import '@fontsource-variable/inter';
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/instrument-serif/400-italic.css';
+@import '@fontsource-variable/jetbrains-mono';
+
+@import 'tailwindcss';
+
+/* Tell Tailwind that `.dark` on <html> drives the dark variant. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ───────────────────────────────────────────────────────────────────────
+   TOKENS — dark is the default, because this is a tool people keep open.
+   ─────────────────────────────────────────────────────────────────────── */
+:root,
+.dark {
+  color-scheme: dark;
+
+  /* Surfaces. Warm near-black, not blue-black: blue-black reads cold and
+     is what every AI product ships. */
+  --canvas: #0b0b0c;
+  --surface: #141416;
+  --surface-2: #1b1b1e;
+  --surface-3: #232327;
+  --surface-inset: #0e0e10;
+
+  /* Hairlines. Two weights only — one for structure, one for emphasis. */
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.16);
+
+  /* Text. Warm white rather than #FFF, which glares on a dark field. */
+  --ink: #f4f3f1;
+  --ink-2: #a8a5a0;
+  --ink-3: #74716c;
+
+  /* Accent — evergreen. Serious, growth-adjacent, and not blue. */
+  --accent: #35a47f;
+  --accent-bright: #5fd4a6;
+  --accent-hover: #2d8e6d;
+  --accent-ink: #061a14;
+  --accent-soft: rgba(53, 164, 127, 0.14);
+  --accent-line: rgba(53, 164, 127, 0.32);
+
+  /* Secondary — clay. For data series and genuine highlights, never decoration. */
+  --clay: #cf7a4a;
+  --clay-soft: rgba(207, 122, 74, 0.14);
+  --clay-line: rgba(207, 122, 74, 0.3);
+
+  --positive: #41a983;
+  --positive-soft: rgba(65, 169, 131, 0.13);
+  --positive-line: rgba(65, 169, 131, 0.28);
+
+  --caution: #d79a46;
+  --caution-soft: rgba(215, 154, 70, 0.13);
+  --caution-line: rgba(215, 154, 70, 0.28);
+
+  --critical: #d8615c;
+  --critical-soft: rgba(216, 97, 92, 0.13);
+  --critical-line: rgba(216, 97, 92, 0.28);
+
+  /* Elevation. Barely there — a flat surface with a real border beats a
+     floating card with a soft shadow. */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 16px 48px -12px rgba(0, 0, 0, 0.6);
+}
+
+.light {
+  color-scheme: light;
+
+  /* Bone, not white. Paper has a temperature. */
+  --canvas: #faf9f6;
+  --surface: #ffffff;
+  --surface-2: #f4f2ee;
+  --surface-3: #ebe8e2;
+  --surface-inset: #f7f5f1;
+
+  --line: rgba(28, 25, 20, 0.11);
+  --line-strong: rgba(28, 25, 20, 0.2);
+
+  --ink: #17161a;
+  --ink-2: #5b5751;
+  --ink-3: #8a857d;
+
+  --accent: #0f6b52;
+  --accent-bright: #1c9b74;
+  --accent-hover: #0b5742;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(15, 107, 82, 0.09);
+  --accent-line: rgba(15, 107, 82, 0.24);
+
+  --clay: #a8512a;
+  --clay-soft: rgba(168, 81, 42, 0.09);
+  --clay-line: rgba(168, 81, 42, 0.22);
+
+  --positive: #15795d;
+  --positive-soft: rgba(21, 121, 93, 0.09);
+  --positive-line: rgba(21, 121, 93, 0.22);
+
+  --caution: #a9701d;
+  --caution-soft: rgba(169, 112, 29, 0.1);
+  --caution-line: rgba(169, 112, 29, 0.24);
+
+  --critical: #b4322d;
+  --critical-soft: rgba(180, 50, 45, 0.08);
+  --critical-line: rgba(180, 50, 45, 0.22);
+
+  --shadow-sm: 0 1px 2px rgba(28, 25, 20, 0.05);
+  --shadow: 0 2px 10px rgba(28, 25, 20, 0.06);
+  --shadow-lg: 0 20px 50px -16px rgba(28, 25, 20, 0.16);
+}
+
+/* ───────────────────────────────────────────────────────────────────────
+   TAILWIND THEME — `inline` so the utilities compile to var() references
+   and therefore follow the light/dark switch above.
+   ─────────────────────────────────────────────────────────────────────── */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-surface-inset: var(--surface-inset);
+
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+
+  --color-accent: var(--accent);
+  --color-accent-bright: var(--accent-bright);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+
+  --color-clay: var(--clay);
+  --color-clay-soft: var(--clay-soft);
+  --color-clay-line: var(--clay-line);
+
+  --color-positive: var(--positive);
+  --color-positive-soft: var(--positive-soft);
+  --color-positive-line: var(--positive-line);
+
+  --color-caution: var(--caution);
+  --color-caution-soft: var(--caution-soft);
+  --color-caution-line: var(--caution-line);
+
+  --color-critical: var(--critical);
+  --color-critical-soft: var(--critical-soft);
+  --color-critical-line: var(--critical-line);
+
+  --font-sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Radii: three steps, used consistently. The old system had everything
+     between 10px and 20px, which is what makes a UI look assembled rather
+     than designed. */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 9px;
+  --radius-lg: 13px;
+  --radius-xl: 18px;
+
+  --shadow-card: var(--shadow);
+  --shadow-float: var(--shadow-lg);
+
+  /* One easing for everything, so motion feels like one hand made it. */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  /* ───────────────────────────────────────────────────────────────────────
+     BASE
+     ─────────────────────────────────────────────────────────────────────── */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    border-color: var(--line);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--canvas);
+    color: var(--ink);
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.55;
+    letter-spacing: -0.005em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The theme switch should feel like a light being turned on, not like a
+     dozen separate elements each animating on their own schedule. */
+  html.theme-switching * {
+    transition: background-color 180ms var(--ease-out-soft),
+      border-color 180ms var(--ease-out-soft), color 180ms var(--ease-out-soft) !important;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+
+  /* Honour the system setting. Someone who turns off animation has usually
+     done so for a reason that matters more than our fade-ups. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* ───────────────────────────────────────────────────────────────────────
+     TYPOGRAPHY
+     ─────────────────────────────────────────────────────────────────────── */
+  .font-display {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1.08;
+  }
+
+  /* Instrument Serif has a true italic with real character — used for the one
+     emphasised word in a headline, never for whole paragraphs. */
+  .font-display em,
+  .display-em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+    font-weight: 500;
+  }
+
+  /* Small caps label. Used above a section, never as body text. */
+  .eyebrow {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────────
+   LEGACY CLASS MAP
+
+   Everything below keeps pages that have not been rewritten working, and
+   quietly re-skins them: the names survive, the look does not. `.glass-panel`
+   is now a flat card with a hairline border and no blur at all.
+   ─────────────────────────────────────────────────────────────────────── */
+:root,
+.dark,
+.light {
+  --bg-primary: var(--canvas);
+  --bg-secondary: var(--surface);
+  --bg-card: var(--surface);
+  --bg-card-hover: var(--surface-2);
+  --bg-elevated: var(--surface-2);
+  --bg-input: var(--surface-inset);
+
+  --border-color: var(--line);
+  --border-hover: var(--line-strong);
+  --border-focus: var(--accent);
+
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink-2);
+  --text-muted: var(--ink-3);
+
+  --accent-primary: var(--accent);
+  --accent-primary-hover: var(--accent-hover);
+  /* Deliberately flat. Anything that used this as a background becomes a
+     solid colour, which is how the gradients leave the product. */
+  --accent-gradient: var(--accent);
+  --accent-gradient-hover: var(--accent-hover);
+  --accent-glow: transparent;
+
+  --success: var(--positive);
+  --success-bg: var(--positive-soft);
+  --success-border: var(--positive-line);
+  --warning: var(--caution);
+  --warning-bg: var(--caution-soft);
+  --warning-border: var(--caution-line);
+  --danger: var(--critical);
+  --danger-bg: var(--critical-soft);
+  --danger-border: var(--critical-line);
+
+  --card-shadow: var(--shadow-sm);
+  --glow-shadow: none;
+
+  --font-sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+@layer components {
+  .glass-panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 160ms var(--ease-out-soft),
+      background-color 160ms var(--ease-out-soft);
+    /* No backdrop-filter. Blur behind a card costs a compositing layer and
+       buys an effect that dates the whole product. */
+  }
+
+  .glass-panel:hover {
+    border-color: var(--line-strong);
+  }
+
+  /* Floating coloured blobs were decoration with no meaning. They are gone,
+     but the class stays so no page breaks on the missing selector. */
+  .ambient-glow {
+    display: none !important;
+  }
+
+  .gradient-text,
+  .accent-text-gradient {
+    background: none;
+    -webkit-background-clip: initial;
+    -webkit-text-fill-color: currentColor;
+    color: var(--ink);
+  }
+
+  .accent-text-gradient {
+    color: var(--accent);
+  }
+
+  .pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 9px;
+    border-radius: 5px;
+    font-size: 11.5px;
+    font-weight: 550;
+    letter-spacing: 0;
+    line-height: 1.5;
+    background: var(--surface-2);
+    color: var(--ink-2);
+    border: 1px solid var(--line);
+  }
+
+  .pill-accent {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent-line);
+  }
+  .pill-success {
+    background: var(--positive-soft);
+    color: var(--positive);
+    border-color: var(--positive-line);
+  }
+  .pill-warning {
+    background: var(--caution-soft);
+    color: var(--caution);
+    border-color: var(--caution-line);
+  }
+  .pill-danger {
+    background: var(--critical-soft);
+    color: var(--critical);
+    border-color: var(--critical-line);
+  }
+
+  .pulse-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--positive);
+    flex-shrink: 0;
+    animation: pulse-ring 2.4s infinite var(--ease-out-soft);
+  }
+
+  @keyframes pulse-ring {
+    0% {
+      box-shadow: 0 0 0 0 var(--positive-line);
+    }
+    70% {
+      box-shadow: 0 0 0 7px transparent;
+    }
+    100% {
+      box-shadow: 0 0 0 0 transparent;
+    }
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: var(--accent);
+    color: var(--accent-ink) !important;
+    font-family: var(--font-sans);
+    font-weight: 560;
+    font-size: 13.5px;
+    letter-spacing: -0.005em;
+    padding: 9px 16px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 140ms var(--ease-out-soft), opacity 140ms;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--accent-hover);
+  }
+
+  .btn-primary:disabled,
+  .btn-secondary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-weight: 540;
+    font-size: 13.5px;
+    letter-spacing: -0.005em;
+    padding: 9px 15px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    cursor: pointer;
+    transition: background-color 140ms var(--ease-out-soft),
+      border-color 140ms var(--ease-out-soft);
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background: var(--surface-2);
+    border-color: var(--line-strong);
+  }
+
+  /* Inputs in pages not yet rewritten. */
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+    font-size: inherit;
+    color: var(--ink);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--ink-3);
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    outline: none;
+    border-color: var(--accent) !important;
+  }
+
+  /* ── Native form controls ─────────────────────────────────────────────
+     Styled globally rather than page by page.
+
+     A native <select> renders with the operating system's own chevron,
+     border and corner radius, so on the pages not yet rewritten every
+     dropdown looked like it belonged to a different application than the
+     inputs beside it. One rule here fixes every one of them at once — the
+     Jobs filters, the Studio tone picker, the status dropdowns in History —
+     without touching a line of their JSX.
+     ──────────────────────────────────────────────────────────────────── */
+  select:not([class*='appearance-']) {
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: var(--surface-inset);
+    background-image: linear-gradient(45deg, transparent 50%, var(--ink-3) 50%),
+      linear-gradient(135deg, var(--ink-3) 50%, transparent 50%);
+    background-position: calc(100% - 15px) calc(50% + 1px), calc(100% - 10px) calc(50% + 1px);
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+    padding-right: 30px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    cursor: pointer;
+  }
+
+  select option {
+    background-color: var(--surface);
+    color: var(--ink);
+  }
+
+  /* Tick boxes and radios take the accent rather than the browser's blue,
+     which was the one remaining spot of indigo left in the product. */
+  input[type='checkbox'],
+  input[type='radio'] {
+    accent-color: var(--accent);
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+  }
+
+  input[type='file'] {
+    color: var(--ink-2);
+  }
+  input[type='file']::file-selector-button {
+    margin-right: 12px;
+    padding: 7px 13px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--ink);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 540;
+    cursor: pointer;
+  }
+  input[type='file']::file-selector-button:hover {
+    background: var(--surface-3);
+  }
+
+  progress {
+    appearance: none;
+    height: 6px;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  progress::-webkit-progress-bar {
+    background: var(--surface-2);
+  }
+  progress::-webkit-progress-value {
+    background: var(--accent);
+  }
+
+
+  /* ───────────────────────────────────────────────────────────────────────
+     UTILITIES
+     ─────────────────────────────────────────────────────────────────────── */
+
+  /* A 1px rule that fades at both ends — used to separate sections without
+     drawing a hard line across the whole page. */
+  .rule-fade {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--line-strong) 18%, var(--line-strong) 82%, transparent);
+  }
+
+  /* Faint grid, for the auth pages only. Low enough that it reads as paper
+     texture rather than as a pattern. */
+  .grid-field {
+    background-image: linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 20%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 20%, transparent 78%);
+  }
+
+  /* The halo behind the Junni mark on the floating launcher.
+     Two layers of the same animation at different scales, so the glow has a
+     soft edge without a blur filter — a blur on a permanently animating
+     element forces the compositor to re-rasterise it every frame. */
+  .junni-halo {
+    opacity: 0;
+    animation: junni-breathe 2.6s var(--ease-out-soft) infinite;
+  }
+
+  @keyframes junni-breathe {
+    0%,
+    100% {
+      opacity: 0;
+      transform: scale(0.7);
+    }
+    45% {
+      opacity: 0.28;
+      transform: scale(1.5);
+    }
+    70% {
+      opacity: 0;
+      transform: scale(1.75);
+    }
+  }
+
+  /* A slow breathing ring behind the sign-in card. Same idea, longer cycle:
+     this one sits under content a person is reading, so it must be slower
+     than anything they could mistake for a notification. */
+  .card-aura {
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow: 0 0 0 1px var(--accent-line), 0 0 44px -10px var(--accent);
+    opacity: 0.55;
+    animation: card-breathe 4.2s var(--ease-out-soft) infinite;
+  }
+
+  @keyframes card-breathe {
+    0%,
+    100% {
+      opacity: 0.3;
+    }
+    50% {
+      opacity: 0.8;
+    }
+  }
+
+  .skeleton {
+    background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface-3) 50%, var(--surface-2) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite linear;
+    border-radius: 6px;
+  }
+
+  @keyframes shimmer {
+    to {
+      background-position: -200% 0;
+    }
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--surface-3);
+    border-radius: 9999px;
+    border: 3px solid var(--canvas);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--line-strong);
+  }
+
+  /* Firefox */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--surface-3) transparent;
+  }
+}
