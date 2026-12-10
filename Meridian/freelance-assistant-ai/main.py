@@ -1425,7 +1425,23 @@ if __name__ == "__main__":
         print("\n  LLM mode:          MOCK — generated content will be PLACEHOLDER TEXT.")
         print("  Set OPENROUTER_API_KEY in freelance-assistant-ai/.env for real output.\n")
 
-    uvicorn.run("main:app", host=host, port=port, reload=True)
+    # Auto-reload is a development convenience and a production hazard.
+    #
+    # With reload on, uvicorn runs a file watcher in a second process and
+    # restarts the server whenever a file changes — which, on a deployed
+    # box, means a `git pull` can restart the service in the middle of a
+    # request. It also costs an extra process worth of memory on an
+    # instance that does not have one to spare, and it fights with whatever
+    # supervisor (pm2, systemd) is already responsible for restarts.
+    #
+    # Off whenever ENV=production, matching NODE_ENV on the Node side so
+    # there is one convention rather than two.
+    env_name = env_str("ENV", "development").lower()
+    reload = env_name != "production"
+    if not reload:
+        print("  Mode:              production (auto-reload off)")
+
+    uvicorn.run("main:app", host=host, port=port, reload=reload)
 
 
 # ═════════════════════════════════════════════════════════════════════════════

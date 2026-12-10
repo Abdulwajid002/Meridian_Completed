@@ -7,6 +7,17 @@
 *.pem
 *.key
 
+# whatsapp-web.js writes an authenticated session here. It is the logged-in
+# WhatsApp account in file form — anyone who has it can read the messages of
+# the number that scanned the QR. It must never reach a repository.
+Backend/.wwebjs_auth/
+Backend/.wwebjs_cache/
+.wwebjs_auth/
+.wwebjs_cache/
+
+# Puppeteer's downloaded browsers, if the cache lands inside the project.
+.cache/puppeteer/
+
 # ── Dependencies ───────────────────────────────────────────
 node_modules/
 venv/
